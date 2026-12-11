@@ -1,0 +1,607 @@
+/* ==========================================================
+   Peintres Yvon Pelletier : feuille de style
+   Idée : le mur d'atelier du peintre. Un mur apprêté, des photos
+   de chantier collées au ruban de masquage, un nuancier, un pot.
+   ========================================================== */
+
+:root {
+  /* Couleurs */
+  --appret: #F2EEE5;        /* blanc d'apprêt, fond principal */
+  --appret-fonce: #E4DED1;  /* mur du chantier */
+  --encre: #161513;         /* noir du logo */
+  --encre-douce: #4A4640;   /* texte secondaire sur fond clair */
+  --ciel: #3D84D6;          /* bleu du ciel sur les photos de chantier */
+  --ciel-fonce: #2F70BE;    /* prénom géant sur le bleu */
+  --ruban: #E8DCB5;         /* ruban de masquage */
+
+  /* Teintes du nuancier */
+  --t-interieur: #E2D2AC;
+  --t-exterieur: #2F5FA8;
+  --t-decoratif: #9C3B2A;
+  --t-reste: #3F6B55;
+
+  /* Polices */
+  --police-titre: "Anybody", "Arial Narrow", sans-serif;
+  --police-texte: "Public Sans", system-ui, sans-serif;
+  --police-main: "Caveat", "Segoe Print", cursive;
+
+  /* Tailles de texte (sauts francs) */
+  --t-14: .875rem;
+  --t-16: 1rem;
+  --t-19: 1.1875rem;
+  --t-24: 1.5rem;
+  --t-36: clamp(1.75rem, 3vw, 2.25rem);
+  --t-56: clamp(2.5rem, 5.2vw, 3.5rem);
+  --t-88: clamp(3.25rem, 8vw, 5.5rem);
+
+  /* Espacements */
+  --e-1: .5rem;
+  --e-2: 1rem;
+  --e-3: 1.5rem;
+  --e-4: 2.5rem;
+  --e-5: 4rem;
+  --e-6: 6.5rem;
+  --gouttiere: clamp(1rem, 4vw, 3.5rem);
+
+  /* Arrondis : presque rien, c'est du papier */
+  --rayon: 3px;
+  --rayon-pilule: 999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background: var(--appret);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--t-16);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+html { overflow-x: clip; }
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 850;
+  font-stretch: 72%;
+  line-height: .95;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute; left: var(--e-2); top: -4rem; z-index: 100;
+  background: var(--encre); color: var(--appret); padding: var(--e-1) var(--e-2);
+}
+.evitement:focus { top: var(--e-2); }
+
+/* Grain léger sur toute la page */
+.grain {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 90;
+  opacity: .09; mix-blend-mode: overlay;
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: .85rem 1.5rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--encre);
+  color: var(--appret);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  transition: transform .2s ease;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton-clair { background: var(--appret); color: var(--encre); padding: .6rem 1.1rem; }
+
+/* ---------- Ruban de masquage avec note écrite à la main ---------- */
+.ruban-note {
+  display: inline-block;
+  padding: .2rem 1rem .1rem;
+  background: var(--ruban);
+  color: var(--encre);
+  font-family: var(--police-main);
+  font-size: var(--t-24);
+  line-height: 1.2;
+  transform: rotate(-2deg);
+  /* bouts déchirés */
+  clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 0, 99% 50%, 100% 96%, 96% 100%, 2% 94%, 0 100%, 1% 50%);
+  opacity: .96;
+}
+
+/* Photo collée au mur : bordure de tirage et bout de ruban en haut */
+.collee {
+  margin: 0;
+  position: relative;
+  background: #FBF9F4;
+  padding: .55rem;
+  box-shadow: 6px 10px 18px rgba(22, 21, 19, .22); /* lumière en haut à gauche */
+}
+.collee::before {
+  content: "";
+  position: absolute; top: -.9rem; left: 50%;
+  width: 6.5rem; height: 1.8rem;
+  background: var(--ruban);
+  opacity: .9;
+  transform: translateX(-50%) rotate(-3deg);
+  clip-path: polygon(0 10%, 4% 0, 96% 6%, 100% 0, 98% 100%, 3% 92%);
+}
+
+/* ==========================================================
+   Barre du haut
+   ========================================================== */
+.barre {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: var(--e-3);
+  padding: .7rem var(--gouttiere);
+  background: var(--encre);
+  color: var(--appret);
+}
+.barre-logo img { width: 8.5rem; }
+.barre-liens { display: flex; gap: var(--e-3); margin-left: auto; }
+.barre-liens a, .barre-tel { text-decoration: none; font-weight: 600; font-size: var(--t-14); }
+.barre-liens a:hover, .barre-tel:hover { text-decoration: underline; text-underline-offset: 4px; }
+.barre-tel { font-size: var(--t-16); }
+
+@media (max-width: 860px) {
+  .barre-liens { display: none; }
+  .barre-tel { margin-left: auto; }
+  .barre .bouton-clair { display: none; }
+}
+
+/* ==========================================================
+   Haut de page
+   ========================================================== */
+.haut {
+  position: relative;
+  min-height: calc(100svh - 3.6rem);
+  background: var(--ciel);
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  padding: var(--e-5) var(--gouttiere) var(--e-5);
+}
+
+/* Couche 1 : photos collées */
+.collee-a, .collee-b { position: absolute; width: clamp(12rem, 21vw, 19rem); z-index: 1; }
+.collee-a { top: 8%; left: 4%; transform: rotate(-5deg); }
+.collee-b { top: 7%; right: 3%; width: clamp(10rem, 15vw, 14rem); transform: rotate(4deg); }
+
+/* Couche 2 : le prénom géant */
+.haut-mot {
+  position: absolute; left: 50%; top: 46%;
+  transform: translate(-50%, -50%);
+  margin: 0; z-index: 2;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: 33vw;
+  line-height: .8;
+  color: var(--ciel-fonce);
+  letter-spacing: -.03em;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Couche 3 : le pot de peinture en 3D */
+.haut-pot { position: absolute; inset: 0; z-index: 3; }
+.haut-pot canvas { display: block; width: 100%; height: 100%; }
+
+/* Couche 4 : le texte */
+.haut-texte { position: relative; z-index: 4; max-width: 34rem; }
+.haut h1 { font-size: var(--t-88); font-stretch: 80%; }
+.haut-phrase { font-size: var(--t-19); margin: var(--e-2) 0 var(--e-3); max-width: 30rem; }
+.haut-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); }
+.lien-tel { font-weight: 600; text-underline-offset: 4px; }
+
+.ruban-note-haut {
+  position: absolute; z-index: 4;
+  right: 5%; bottom: 6%;
+  transform: rotate(3deg);
+}
+
+@media (max-width: 860px) {
+  .haut { min-height: auto; padding-top: 0; align-items: start; grid-template-rows: 62vw auto; }
+  .haut-pot { inset: 0 0 auto 0; height: 78vw; }
+  .haut-mot { top: 32vw; font-size: 40vw; }
+  .collee-a { top: 3vw; left: -4vw; width: 34vw; }
+  .collee-b { display: none; }
+  .haut-texte { grid-row: 2; padding-top: var(--e-3); }
+  .ruban-note-haut { position: relative; right: auto; bottom: auto; grid-row: 3; justify-self: start; margin-top: var(--e-3); font-size: var(--t-19); }
+}
+
+/* ==========================================================
+   Bandeau défilant
+   ========================================================== */
+.bandeau {
+  background: var(--encre);
+  color: var(--appret);
+  overflow: hidden;
+  padding: .9rem 0;
+}
+.bandeau-piste {
+  display: flex; align-items: center; gap: var(--e-3);
+  width: max-content;
+  font-family: var(--police-titre);
+  font-weight: 800; font-stretch: 90%;
+  font-size: var(--t-24);
+  text-transform: uppercase;
+  animation: defile 46s linear infinite;
+  transform: skewX(var(--penche-vitesse, 0deg));
+}
+.bandeau-piste i {
+  width: .7rem; height: .7rem;
+  border-radius: 50% 40% 55% 45%;
+  background: var(--ciel);
+}
+@keyframes defile { to { translate: -50% 0; } }
+
+/* ==========================================================
+   Le nuancier (services)
+   ========================================================== */
+.nuancier-section {
+  --fond: var(--t-interieur);
+  --texte: var(--encre);
+  background: var(--fond);
+  color: var(--texte);
+  padding: var(--e-6) var(--gouttiere);
+  transition: background-color .6s ease, color .6s ease;
+}
+.nuancier-section[data-teinte="exterieur"] { --fond: var(--t-exterieur); --texte: var(--appret); }
+.nuancier-section[data-teinte="decoratif"] { --fond: var(--t-decoratif); --texte: var(--appret); }
+.nuancier-section[data-teinte="reste"] { --fond: var(--t-reste); --texte: var(--appret); }
+
+.nuancier-tete { max-width: 40rem; margin-bottom: var(--e-5); }
+.nuancier-tete h2 { font-size: var(--t-88); }
+.nuancier-tete p { font-size: var(--t-19); margin: var(--e-2) 0 0; }
+
+.nuancier-corps {
+  display: grid;
+  grid-template-columns: minmax(22rem, 30rem) 1fr;
+  gap: var(--e-4);
+  align-items: center;
+}
+
+/* L'éventail de cartes, retenu par un rivet en bas */
+.nuancier { position: relative; height: 32rem; }
+.carte-teinte {
+  --angle: calc((var(--i) - 1.5) * 16deg);
+  position: absolute; left: 50%; bottom: 2rem;
+  width: 12rem; height: 27rem;
+  margin-left: -6rem;
+  padding: .55rem .55rem 1rem;
+  display: flex; flex-direction: column; text-align: left;
+  background: #FBF9F4;
+  border: 0;
+  border-radius: var(--rayon);
+  color: var(--encre);
+  transform-origin: 50% calc(100% - 1.6rem);
+  transform: rotate(var(--angle));
+  box-shadow: 4px 8px 16px rgba(22, 21, 19, .25);
+  transition: transform .5s cubic-bezier(.3, 1.3, .5, 1);
+  z-index: calc(var(--i) + 1);
+}
+.carte-teinte:hover { transform: rotate(var(--angle)) translateY(-.8rem); }
+.carte-teinte[aria-selected="true"] { transform: rotate(0deg) translateY(-2.2rem); z-index: 10; }
+.carte-couleur { display: block; flex: 1; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(22, 21, 19, .12); }
+.carte-teinte[data-teinte="interieur"] .carte-couleur { background: var(--t-interieur); }
+.carte-teinte[data-teinte="exterieur"] .carte-couleur { background: var(--t-exterieur); }
+.carte-teinte[data-teinte="decoratif"] .carte-couleur { background: var(--t-decoratif); }
+.carte-teinte[data-teinte="reste"] .carte-couleur { background: var(--t-reste); }
+.carte-nom { font-family: var(--police-titre); font-weight: 850; font-stretch: 80%; font-size: var(--t-24); margin-top: .7rem; line-height: 1; }
+.carte-code { font-size: var(--t-14); color: var(--encre-douce); margin-top: .3rem; line-height: 1.3; }
+.nuancier-rivet {
+  position: absolute; left: 50%; bottom: 2.9rem;
+  width: 1.1rem; height: 1.1rem; margin-left: -.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #F4F4F4, #8B8B8B 60%, #4D4D4D);
+  z-index: 11;
+}
+
+.panneau {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-4);
+  align-items: center;
+}
+.panneau[hidden] { display: none; }
+.collee-panneau { transform: rotate(-1.5deg); }
+.panneau h3 { font-size: var(--t-56); margin-bottom: var(--e-2); }
+.panneau p { font-size: var(--t-19); margin: 0 0 var(--e-3); }
+.panneau ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid currentColor; }
+.panneau li { padding: .6rem 0; border-bottom: 1px solid currentColor; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .nuancier-corps { grid-template-columns: 1fr; }
+  .nuancier { height: 22rem; }
+  .carte-teinte { width: 8.5rem; height: 18.5rem; margin-left: -4.25rem; }
+  .panneau { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   Le mur du chantier (réalisations)
+   ========================================================== */
+.mur {
+  background: var(--appret-fonce);
+  padding: var(--e-6) var(--gouttiere);
+}
+.mur-tete { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2) var(--e-5); align-items: end; margin-bottom: var(--e-6); }
+.mur-tete h2 { font-size: var(--t-88); }
+.mur-tete p { font-size: var(--t-19); margin: 0; max-width: 32rem; }
+.filtres { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.filtre {
+  border: 1.5px solid var(--encre);
+  background: transparent;
+  border-radius: var(--rayon-pilule);
+  padding: .45rem 1rem;
+  font-weight: 600; font-size: var(--t-14);
+}
+.filtre span { color: var(--encre-douce); margin-left: .25rem; }
+.filtre[aria-pressed="true"] { background: var(--encre); color: var(--appret); }
+.filtre[aria-pressed="true"] span { color: var(--appret); }
+
+.mur-photos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--e-5) var(--e-4);
+}
+.projet { transform: rotate(var(--penche)); transition: opacity .3s ease; }
+.projet-haut { margin-top: calc(var(--e-5) * -1); }
+.projet[hidden] { display: none; }
+.projet-bouton {
+  position: relative; display: block; width: 100%;
+  border: 0; padding: .6rem .6rem 2.2rem;
+  background: #FBF9F4;
+  box-shadow: 6px 10px 18px rgba(22, 21, 19, .2);
+  text-align: left;
+  transition: transform .3s ease;
+}
+.projet-bouton::before {
+  content: "";
+  position: absolute; top: -.8rem; left: 50%; z-index: 1;
+  width: 6rem; height: 1.7rem;
+  background: var(--ruban); opacity: .9;
+  transform: translateX(-50%) rotate(2deg);
+  clip-path: polygon(0 10%, 4% 0, 96% 6%, 100% 0, 98% 100%, 3% 92%);
+}
+.projet-bouton:hover { transform: rotate(calc(var(--penche) * -1)) scale(1.02); }
+.projet-bouton img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.projet-bouton .ruban-note { position: absolute; left: -.6rem; bottom: .6rem; font-size: var(--t-19); }
+
+@media (max-width: 1000px) {
+  .mur-tete { grid-template-columns: 1fr; }
+  .mur-photos { grid-template-columns: 1fr 1fr; }
+  .projet-haut { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  /* Au téléphone, on fait glisser les photos du doigt */
+  .mur { padding-right: 0; }
+  .mur-photos {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    gap: var(--e-3); padding: var(--e-2) var(--gouttiere) var(--e-3) .4rem;
+  }
+  .projet { flex: 0 0 78%; scroll-snap-align: start; }
+  .filtres { flex-wrap: nowrap; overflow-x: auto; padding-right: var(--gouttiere); }
+  .filtre { flex: none; }
+}
+
+/* ==========================================================
+   Yvon
+   ========================================================== */
+.yvon {
+  background: var(--encre);
+  color: var(--appret);
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: var(--e-5);
+  padding: var(--e-6) var(--gouttiere);
+  align-items: center;
+}
+.yvon-photo { margin: 0; }
+.yvon-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.yvon h2 { font-size: var(--t-56); margin-bottom: var(--e-3); }
+.yvon-gros { font-size: var(--t-24); line-height: 1.4; margin: 0 0 var(--e-3); }
+.yvon-texte p { max-width: 38rem; }
+.yvon-faits { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); margin: var(--e-4) 0 var(--e-3); border-top: 1px solid rgba(242, 238, 229, .35); padding-top: var(--e-3); }
+.yvon-faits dt { font-family: var(--police-titre); font-weight: 850; font-stretch: 75%; font-size: var(--t-36); line-height: 1; }
+.yvon-faits dd { margin: .4rem 0 0; font-size: var(--t-14); }
+.yvon-licence { font-size: var(--t-14); }
+
+@media (max-width: 860px) {
+  .yvon { grid-template-columns: 1fr; }
+  .yvon-faits { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================
+   Avis
+   ========================================================== */
+.avis { padding: var(--e-6) var(--gouttiere); }
+.avis-grand { margin: 0 auto var(--e-5); max-width: 62rem; }
+.avis-grand p {
+  font-family: var(--police-titre);
+  font-weight: 800; font-stretch: 70%;
+  font-size: var(--t-56);
+  line-height: 1.02;
+  margin: 0;
+}
+.avis-grand footer { font-family: var(--police-main); font-size: var(--t-36); margin-top: var(--e-2); }
+
+.avis-notes {
+  list-style: none; margin: 0 0 var(--e-5); padding: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--e-3);
+}
+.avis-notes li {
+  background: #FBF9F4;
+  padding: var(--e-3) var(--e-2) var(--e-2);
+  transform: rotate(var(--penche));
+  box-shadow: 4px 8px 14px rgba(22, 21, 19, .14);
+  position: relative;
+}
+.avis-notes li::before {
+  content: ""; position: absolute; top: -.7rem; left: 50%;
+  width: 4.5rem; height: 1.4rem; background: var(--ruban); opacity: .9;
+  transform: translateX(-50%) rotate(-2deg);
+}
+.avis-notes p { margin: 0 0 var(--e-2); }
+.avis-notes span { font-family: var(--police-main); font-size: var(--t-24); }
+
+.caa {
+  max-width: 40rem; margin: 0 auto;
+  border: 2px dashed var(--encre);
+  padding: var(--e-3);
+}
+.caa p { margin: 0; }
+.caa-titre { font-family: var(--police-titre); font-weight: 850; font-stretch: 80%; font-size: var(--t-36); margin-bottom: .4rem !important; }
+
+@media (max-width: 1000px) {
+  .avis-notes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--e-2) .4rem var(--e-3); }
+  .avis-notes li { flex: 0 0 15rem; scroll-snap-align: start; }
+}
+
+/* ==========================================================
+   Soumission
+   ========================================================== */
+.soumission {
+  background: var(--ciel);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--e-5);
+  padding: var(--e-6) var(--gouttiere);
+  align-items: start;
+}
+.soumission h2 { font-size: var(--t-88); margin-bottom: var(--e-3); }
+.soumission-infos p { font-size: var(--t-19); margin: 0 0 var(--e-3); }
+.gros-tel {
+  display: block;
+  font-family: var(--police-titre); font-weight: 900; font-stretch: 85%;
+  font-size: var(--t-56); line-height: 1;
+  text-decoration: none; margin-bottom: var(--e-1);
+}
+.courriel { font-weight: 600; font-size: var(--t-19); }
+.soumission address { font-style: normal; margin: var(--e-3) 0; }
+.territoire { font-size: var(--t-16) !important; }
+
+/* Le bon : une feuille de papier collée */
+.bon {
+  position: relative;
+  background: #FBF9F4;
+  padding: var(--e-4) var(--e-4) var(--e-4);
+  transform: rotate(-.6deg);
+  box-shadow: 8px 14px 26px rgba(22, 21, 19, .25);
+}
+.bon::before, .bon::after {
+  content: ""; position: absolute; top: -.8rem;
+  width: 6rem; height: 1.7rem; background: var(--ruban); opacity: .9;
+}
+.bon::before { left: -1rem; transform: rotate(-30deg); }
+.bon::after { right: -1rem; transform: rotate(28deg); }
+.bon-entete {
+  font-family: var(--police-titre); font-weight: 850; font-stretch: 80%;
+  font-size: var(--t-36); margin: 0 0 var(--e-3);
+  border-bottom: 3px solid var(--encre); padding-bottom: var(--e-1);
+}
+.champs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2) var(--e-3); margin-bottom: var(--e-3); }
+.champ { display: flex; flex-direction: column; gap: .2rem; }
+.champ-large { grid-column: 1 / -1; }
+.champ span, .cases legend { font-size: var(--t-14); font-weight: 700; }
+.champ input, .champ textarea {
+  font: inherit;
+  border: 0; border-bottom: 1.5px solid var(--encre);
+  background: transparent;
+  padding: .45rem 0;
+  border-radius: 0;
+}
+.champ textarea { border: 1.5px solid var(--encre); padding: .6rem; resize: vertical; }
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--ciel); box-shadow: 0 2px 0 var(--ciel); }
+.champ input[aria-invalid="true"] { border-color: var(--t-decoratif); }
+
+.cases { border: 0; padding: 0; margin: 0 0 var(--e-3); display: flex; flex-wrap: wrap; gap: var(--e-1); }
+.cases legend { margin-bottom: var(--e-1); }
+.cases label { position: relative; }
+.cases input { position: absolute; opacity: 0; inset: 0; }
+.cases label span {
+  display: inline-block; padding: .4rem .95rem;
+  border: 1.5px solid var(--encre); border-radius: var(--rayon-pilule);
+  font-size: var(--t-14); font-weight: 600;
+}
+.cases input:checked + span { background: var(--encre); color: var(--appret); }
+.cases input:focus-visible + span { outline: 3px solid var(--ciel); outline-offset: 2px; }
+
+.bon-erreur { color: var(--t-decoratif); font-weight: 700; }
+.bouton-plein { width: 100%; margin-top: var(--e-3); padding: 1rem; font-size: var(--t-19); }
+
+@media (max-width: 1000px) {
+  .soumission { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .bon { padding: var(--e-3) var(--e-2); transform: none; }
+  .champs { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   Pied de page
+   ========================================================== */
+.pied {
+  background: var(--encre);
+  color: var(--appret);
+  padding: var(--e-5) var(--gouttiere) var(--e-3);
+}
+.pied-logo { width: 100%; max-width: 72rem; margin: 0 auto var(--e-5); }
+.pied-colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e-3); font-size: var(--t-14); }
+.pied-colonnes p { margin: 0; }
+.pied-droits { font-size: var(--t-14); margin: var(--e-4) 0 0; opacity: .75; }
+@media (max-width: 760px) { .pied-colonnes { grid-template-columns: 1fr; } }
+
+/* ==========================================================
+   Pages simples (merci, page introuvable)
+   ========================================================== */
+.page-simple { background: var(--ciel); min-height: 100svh; }
+.simple { max-width: 40rem; padding: var(--e-6) var(--gouttiere); }
+.simple h1 { font-size: var(--t-88); margin: var(--e-2) 0 var(--e-3); }
+.simple p { font-size: var(--t-19); margin: 0 0 var(--e-4); }
+
+/* ==========================================================
+   Visionneuse
+   ========================================================== */
+.visionneuse {
+  width: min(70rem, 94vw);
+  border: 0; padding: var(--e-2);
+  background: var(--encre); color: var(--appret);
+}
+.visionneuse::backdrop { background: rgba(22, 21, 19, .8); }
+.visionneuse-tete, .visionneuse-nav { display: flex; justify-content: space-between; align-items: center; gap: var(--e-2); }
+.visionneuse-tete p { margin: 0; font-weight: 700; }
+.visionneuse-image { width: 100%; max-height: 72vh; object-fit: contain; margin: var(--e-2) 0; }
+.visionneuse button {
+  background: transparent; border: 1.5px solid var(--appret);
+  border-radius: var(--rayon-pilule); padding: .4rem 1rem; font-size: var(--t-14);
+}
+
+/* ==========================================================
+   Mouvement réduit
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
